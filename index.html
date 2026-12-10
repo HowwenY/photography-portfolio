@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howwen — Photographs, Vol. 01</title>
+<meta name="description" content="Photographs by Howwen. No. 01 New York — a travel notebook. No. 02 77 — portraits of one person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="home" data-edition="issue">
+
+<div class="wrap">
+  <div class="topline mono">
+    <span>Vol. 01</span>
+    <span class="hide-sm">Photographs — Travel &amp; Portraits</span>
+    <span>Winter 2026</span>
+  </div>
+</div>
+
+<!-- THE COVER. Point at a story and the cover re-prints itself as that story's issue. -->
+<header class="cover wrap">
+  <h1 class="masthead mask"><span class="fit rise">Howwen</span></h1>
+
+  <figure class="cover-plate">
+    <div class="cover-stack">
+      <div class="frame" style="--w:4;--h:5" data-ed-frame="issue" data-cap="On the cover — Vol. 01" data-label="Cover — Vol. 01 — 4:5"></div>
+      <div class="frame" style="--w:4;--h:5" data-ed-frame="ny" data-cap="On the cover — No. 01, New York" data-label="Cover — No. 01 New York — 4:5"></div>
+      <div class="frame" style="--w:4;--h:5" data-ed-frame="77" data-cap="On the cover — No. 02, 77" data-label="Cover — No. 02 77 — 4:5"></div>
+    </div>
+    <figcaption class="mono" data-cover-cap>On the cover — Vol. 01</figcaption>
+  </figure>
+
+  <nav class="cover-lines" aria-label="Stories">
+    <a class="line" href="new-york/index.html" data-ed="ny">
+      <span class="mono"><b>No. 01</b> — Travel</span>
+      <span class="t-ny">New York</span>
+      <span class="dek">A walking notebook: corners, crossings, light between the towers.</span>
+    </a>
+    <a class="line" href="77/index.html" data-ed="77">
+      <span class="mono"><b>No. 02</b> — Portraits</span>
+      <span class="t-77">77</span>
+      <span class="dek">One person, photographed slowly.</span>
+    </a>
+  </nav>
+
+  <div class="cover-side mono">
+    <span class="barcode" aria-hidden="true"></span>
+    <span>Two stories<br>24 plates</span>
+    <a href="#contents">Contents ↓</a>
+  </div>
+</header>
+
+<main>
+  <!-- CONTENTS. Each row is set in its story's own voice; the ticks are the story's sequence of frames. -->
+  <section class="contents wrap" id="contents">
+    <div class="c-head">
+      <h2>Contents</h2>
+      <span class="mono">Vol. 01 — 2 stories</span>
+    </div>
+
+    <a class="entry entry-ny rv" href="new-york/index.html">
+      <span class="e-no mono">01</span>
+      <span class="e-title t-ny">New York</span>
+      <span class="e-side">
+        <span class="e-dek">Travel. Streets at walking pace, wide and quick.</span>
+        <span class="mono">12 plates — horizontal &amp; vertical</span>
+        <span class="rhythm" aria-hidden="true"><i class="h"></i><i class="h"></i><i class="v"></i><i class="h"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="v"></i><i class="h"></i></span>
+      </span>
+      <span class="e-page mono">p. 04 →</span>
+    </a>
+
+    <a class="entry entry-77 rv" href="77/index.html">
+      <span class="e-no mono">02</span>
+      <span class="e-title t-77">77</span>
+      <span class="e-side">
+        <span class="e-dek">Portraits. One person, one frame at a time.</span>
+        <span class="mono">12 plates — mostly vertical</span>
+        <span class="rhythm" aria-hidden="true"><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="v"></i><i class="h"></i><i class="v"></i><i class="v"></i><i class="h"></i><i class="v"></i><i class="v"></i><i class="v"></i></span>
+      </span>
+      <span class="e-page mono">p. 32 →</span>
+    </a>
+  </section>
+
+  <section class="about wrap grid" id="about">
+    <h2 class="mono" style="--c:1/3">About</h2>
+    <p class="about-text rv" style="--c:3/9">Howwen photographs places in passing and people up close. This is the first issue: <em>a city</em> walked through quickly, and <em>a person</em> looked at slowly.</p>
+    <dl class="colophon mono rv" style="--c:10/13">
+      <dt>Contact</dt><dd>—</dd>
+      <dt>Instagram</dt><dd>—</dd>
+      <dt>Type</dt><dd>Instrument Serif, Archivo, IBM Plex Mono</dd>
+      <dt>Issue</dt><dd>Vol. 01, Winter 2026</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© 2026 Howwen</span>
+  <span class="hide-sm">Printed on the web</span>
+  <a href="#top" onclick="scrollTo({top:0});return false">Back to cover ↑</a>
+</footer>
+
+</body>
+</html>
