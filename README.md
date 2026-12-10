@@ -1,4 +1,4 @@
-# Howwen — Photographs, Vol. 01
+# Howwen — Photographs
 
 一个读起来像独立摄影杂志的作品集。纯静态网页，不需要构建工具。
 
