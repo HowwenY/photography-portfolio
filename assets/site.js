@@ -119,6 +119,21 @@
     addEventListener("pageshow", () => set("issue"));
   }
 
+  const chapterIndex = document.querySelector(".chapter-index");
+  if (chapterIndex) {
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".chapter-index a") || !chapterIndex.contains(event.target)) {
+        chapterIndex.open = false;
+      }
+    });
+    chapterIndex.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        chapterIndex.open = false;
+        chapterIndex.querySelector("summary").focus();
+      }
+    });
+  }
+
   /* ---------- lightbox: full frame, never cropped ---------- */
   const imgs = $$("[data-plate] .frame img");
   $$(".cover-stack img").forEach((im) => im.addEventListener("load", () => im.classList.add("loaded")));
@@ -137,9 +152,9 @@
   };
   if (imgs.length) {
     // detail view: the photo whole, with its number, caption, chapter, camera, lens and settings
-    const lb = document.createElement("div");
+    const lb = document.createElement("dialog");
     lb.className = "lb";
-    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-label", "Photograph viewer");
     lb.setAttribute("aria-modal", "true");
     lb.innerHTML =
       '<button class="lb-x mono" data-close>Close ×</button>' +
@@ -180,16 +195,32 @@
       q("[data-lbgear]").textContent = d.gear;
       q("[data-lbset]").textContent = d.set;
     };
-    const open = (i) => { show(i); lb.classList.add("open"); body.style.overflow = "hidden"; };
-    const close = () => { lb.classList.remove("open"); body.style.overflow = ""; };
-    imgs.forEach((im, i) => im.addEventListener("click", () => open(i)));
-    q("[data-close]").onclick = close;
+    let opener;
+    const open = (i, button) => {
+      opener = button;
+      show(i);
+      lb.showModal();
+      body.style.overflow = "hidden";
+      q("[data-close]").focus();
+    };
+    imgs.forEach((im, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "view-plate";
+      button.setAttribute("aria-label", `Open photograph ${i + 1}: ${im.alt}`);
+      im.after(button);
+      button.addEventListener("click", () => open(i, button));
+    });
+    lb.addEventListener("close", () => {
+      body.style.overflow = "";
+      opener?.focus({ preventScroll: true });
+    });
+    q("[data-close]").onclick = () => lb.close();
     q("[data-prev]").onclick = () => show(k - 1);
     q("[data-next]").onclick = () => show(k + 1);
     big.onclick = () => show(k + 1);
     addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("open")) return;
-      if (e.key === "Escape") close();
+      if (!lb.open) return;
       if (e.key === "ArrowRight") show(k + 1);
       if (e.key === "ArrowLeft") show(k - 1);
     });
