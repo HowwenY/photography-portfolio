@@ -136,34 +136,71 @@
     return new URL(c[0][0], location.href).href;
   };
   if (imgs.length) {
+    // detail view: the photo whole, with its number, caption, chapter, camera, lens and settings
     const lb = document.createElement("div");
     lb.className = "lb";
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
     lb.innerHTML =
-      '<img alt=""><div class="lb-bar mono"><button data-prev>← Prev</button><span data-lbn></span><button data-close>Close ×</button><button data-next>Next →</button></div>';
+      '<button class="lb-x mono" data-close>Close ×</button>' +
+      '<img alt="">' +
+      '<div class="lb-info">' +
+      '<div class="lb-what"><span class="mono lb-n" data-lbn></span><span class="lb-cap" data-lbcap></span><span class="mono lb-ch" data-lbch></span></div>' +
+      '<div class="lb-gear mono"><span data-lbgear></span><span data-lbset></span></div>' +
+      '<div class="lb-nav mono"><button data-prev>← Prev</button><button data-next>Next →</button></div>' +
+      "</div>";
     body.appendChild(lb);
     const big = lb.querySelector("img");
-    const num = lb.querySelector("[data-lbn]");
+    const q = (s) => lb.querySelector(s);
+    const chapters = $$(".chapter");
+    const textOf = (el) => (el ? el.textContent.trim() : "");
+    const detail = (im) => {
+      const p = im.closest("[data-plate]");
+      const fc = p && p.querySelector("figcaption");
+      const cap = fc ? [...fc.children].filter((c) => !c.matches(".n, .exif, .swipe")).map(textOf).filter(Boolean).join(" ") : "";
+      // the chapter this plate sits under (the last chapter mark before it in the page)
+      let ch = null;
+      chapters.forEach((c) => { if (c.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) ch = c; });
+      return {
+        cap,
+        ch: ch ? [...ch.children].map(textOf).filter(Boolean).join(" — ") : "",
+        gear: textOf(p && p.querySelector(".gear")),
+        set: textOf(p && p.querySelector(".set")),
+      };
+    };
     let k = 0;
     const show = (i) => {
       k = (i + imgs.length) % imgs.length;
+      const d = detail(imgs[k]);
       big.src = largest(imgs[k]);
       big.alt = imgs[k].alt;
-      num.textContent = `${fmt(k + 1)} / ${fmt(imgs.length)}`;
+      q("[data-lbn]").textContent = `${fmt(k + 1)} / ${fmt(imgs.length)}`;
+      q("[data-lbcap]").textContent = d.cap;
+      q("[data-lbch]").textContent = d.ch;
+      q("[data-lbgear]").textContent = d.gear;
+      q("[data-lbset]").textContent = d.set;
     };
-    const open = (i) => { show(i); lb.classList.add("open"); };
-    const close = () => lb.classList.remove("open");
+    const open = (i) => { show(i); lb.classList.add("open"); body.style.overflow = "hidden"; };
+    const close = () => { lb.classList.remove("open"); body.style.overflow = ""; };
     imgs.forEach((im, i) => im.addEventListener("click", () => open(i)));
-    lb.querySelector("[data-close]").onclick = close;
-    lb.querySelector("[data-prev]").onclick = () => show(k - 1);
-    lb.querySelector("[data-next]").onclick = () => show(k + 1);
+    q("[data-close]").onclick = close;
+    q("[data-prev]").onclick = () => show(k - 1);
+    q("[data-next]").onclick = () => show(k + 1);
     big.onclick = () => show(k + 1);
     addEventListener("keydown", (e) => {
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") show(k + 1);
       if (e.key === "ArrowLeft") show(k - 1);
+    });
+    // swipe between photos on phones
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(k + (dx < 0 ? 1 : -1));
+      x0 = null;
     });
   }
 })();

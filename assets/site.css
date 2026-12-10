@@ -614,6 +614,33 @@ img { display: block; }
 .line77 .spark { display: block; margin-bottom: 18px; font: 400 22px/1 var(--sans); color: var(--blue); }
 .fin { text-align: center; }
 
+/* rows of equal height: each plate grows by its own width/height (--ar), so a row of
+   verticals and horizontals lines up without cropping anything. A row never gets taller
+   than ~80% of the screen (--sum = the row's total width/height). */
+.row {
+  --rg: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rg);
+  max-width: calc(var(--sum) * 80svh + (var(--n) - 1) * var(--rg));
+  margin-inline: auto;
+}
+.row + .row { margin-top: clamp(22px, 2.6vw, 40px); }
+.row > .plate { flex: var(--ar) 1 0%; min-width: 0; }
+.row .frame { --fit: 999vh; }
+/* narrow plates: number on top, camera and settings stacked under it */
+.row .plate figcaption { flex-direction: column; gap: 3px; }
+.row .plate figcaption .exif { margin-left: 0; align-items: flex-start; text-align: left; }
+@media (max-width: 859px) {
+  .row { --rg: 8px; flex-wrap: wrap; max-width: none; row-gap: 22px; }
+  .row > .plate { flex: 0 0 calc(50% - var(--rg) / 2); }
+  .row > .plate.h, .row.one > .plate { flex-basis: 100%; }
+  /* a horizontal drops to the end of its row so the verticals still pair up */
+  .row.mixed > .plate.h { order: 1; }
+  /* odd number of verticals: the last one takes the whole width instead of sitting alone */
+  .row:not(.mixed) > .plate:last-child:nth-child(odd) { flex-basis: 100%; }
+}
+
 /* one chapter per day of shooting: the date in a pill, the frame count on the right */
 .chap77 { padding-top: clamp(80px, 10vw, 180px); }
 .chap77 + .sp { padding-top: clamp(28px, 3.5vw, 56px); }
@@ -645,18 +672,54 @@ img { display: block; }
   inset: 0;
   z-index: 200;
   display: grid;
-  place-items: center;
-  padding: 5vh 4vw;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 52px var(--g) 16px;
   background: var(--paper);
   opacity: 0;
   visibility: hidden;
   transition: opacity .45s var(--ease), visibility 0s .45s;
 }
 .lb.open { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }
-.lb img { max-width: 100%; max-height: 88vh; object-fit: contain; }
-.lb .lb-bar { position: absolute; left: var(--g); right: var(--g); bottom: 16px; display: flex; justify-content: space-between; }
+.lb img {
+  align-self: center;
+  justify-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  cursor: e-resize;
+}
+[data-theme="77"] .lb img { border-radius: 12px; }
 .lb button { all: unset; cursor: pointer; }
 .lb button:hover { color: var(--accent); }
+.lb .lb-x { position: absolute; top: 16px; right: var(--g); z-index: 1; font: 400 11px/1.45 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* the caption strip under the photo */
+.lb-info {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: 10px 40px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.lb-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.lb-n { color: var(--accent); }
+.lb-cap { font: italic 400 clamp(18px, 1.5vw, 24px)/1.2 var(--serif); }
+[data-theme="77"] .lb-cap { font-family: var(--soft); font-variation-settings: "SOFT" 100; }
+.lb-cap:empty { display: none; }
+.lb-ch { width: 100%; color: var(--mute); }
+.lb-ch:empty { display: none; }
+.lb-gear { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; text-transform: none; }
+.lb-gear span:last-child { color: var(--mute); }
+.lb-nav { display: flex; gap: 22px; }
+@media (max-width: 859px) {
+  .lb { padding-top: 48px; }
+  .lb-info { grid-template-columns: 1fr auto; }
+  .lb-gear { grid-column: 1 / -1; grid-row: 2; align-items: flex-start; text-align: left; }
+  .lb-nav { grid-column: 2; grid-row: 1; align-self: start; }
+}
 
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
