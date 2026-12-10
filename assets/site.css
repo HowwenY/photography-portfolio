@@ -505,6 +505,7 @@ img { display: block; }
 
 .o77 {
   display: grid;
+  overflow-x: clip;   /* the numerals' reveal masks reach past the page edge */
   padding-top: 70px;
   padding-bottom: 40px;
 }
@@ -539,7 +540,11 @@ img { display: block; }
   position: relative;
   z-index: 1;
 }
-.n77 .mask { display: inline-block; }
+/* the italic 7 leans past its own box: give the reveal mask room on every side
+   (padding) and take that room back (negative margin) so the layout doesn't move */
+.n77 .mask { display: inline-block; padding: .1em .22em .14em; margin: -.1em -.22em -.14em; }
+.js .n77 .rise { display: inline-block; transform: translateY(135%); }
+.js.ready .n77 .rise { transform: none; }
 .n77 .mask:nth-child(2) .rise { transition-delay: .12s; }
 .o77 .plate {
   position: relative;
@@ -559,7 +564,6 @@ img { display: block; }
   margin-top: 40px;
 }
 .dedic { margin: 0; font: italic 400 clamp(26px, 2.4vw, 40px)/1.1 var(--soft); font-variation-settings: "SOFT" 100; color: var(--blue); }
-.dedic::before { content: "\2661"; font-style: normal; font-size: .55em; vertical-align: .35em; margin-right: .35em; }
 
 .intro77 { text-align: center; }
 .intro77 .lede { max-width: 22ch; margin-inline: auto; }
