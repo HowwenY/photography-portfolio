@@ -205,7 +205,17 @@ img { display: block; }
 .plate figcaption .n { color: var(--ink); }
 .plate figcaption { flex-wrap: wrap; align-self: stretch; }
 .plate.r figcaption, .plate.c figcaption { align-self: auto; }
-.plate figcaption .exif { margin-left: auto; color: var(--mute); opacity: .75; }
+.plate figcaption .exif {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  text-transform: none;   /* camera and lens names keep their own case (α7R, not Α7R) */
+  color: var(--mute);
+}
+.plate figcaption .exif .set { opacity: .75; }
 /* real photographs fade in once they've loaded */
 .js .frame img { opacity: 0; transition: opacity .9s var(--ease); }
 .js .frame img.loaded { opacity: 1; }
