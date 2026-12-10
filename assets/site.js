@@ -34,7 +34,7 @@
 
   /* ---------- plates: numbers, labels, lightbox targets ---------- */
   const roman = (n) =>
-    [[10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]].reduce((s, [v, r]) => {
+    [[50, "l"], [40, "xl"], [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]].reduce((s, [v, r]) => {
       while (n >= v) { s += r; n -= v; }
       return s;
     }, "");
