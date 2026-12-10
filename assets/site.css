@@ -160,8 +160,8 @@ img { display: block; }
   width: 100%;
   height: 100%;
   object-fit: contain;
-  cursor: zoom-in;
 }
+[data-plate] .frame img { cursor: zoom-in; }
 /* empty plate: printer's crop marks, a registration cross and a label */
 .frame:not(:has(img))::before {
   content: "";
@@ -203,6 +203,12 @@ img { display: block; }
   color: var(--mute);
 }
 .plate figcaption .n { color: var(--ink); }
+.plate figcaption { flex-wrap: wrap; align-self: stretch; }
+.plate.r figcaption, .plate.c figcaption { align-self: auto; }
+.plate figcaption .exif { margin-left: auto; color: var(--mute); opacity: .75; }
+/* real photographs fade in once they've loaded */
+.js .frame img { opacity: 0; transition: opacity .9s var(--ease); }
+.js .frame img.loaded { opacity: 1; }
 
 /* ==========================================================================
    Running head on story pages
@@ -263,7 +269,7 @@ img { display: block; }
 }
 .cover-stack { display: grid; }
 .cover-stack .frame { --fit: 300vh; opacity: 0; transition: opacity .9s var(--ease), background-color .9s var(--ease); }
-.cover-stack .frame { grid-area: 1 / 1; }
+.cover-stack .frame { grid-area: 1 / 1; align-self: start; }
 .home[data-edition="issue"] [data-ed-frame="issue"],
 .home[data-edition="ny"] [data-ed-frame="ny"],
 .home[data-edition="77"] [data-ed-frame="77"] { opacity: 1; }
@@ -380,6 +386,7 @@ img { display: block; }
 .rhythm i { display: block; border: 1px solid currentColor; opacity: .5; transition: background-color .35s, opacity .35s; transition-delay: calc(var(--i, 0) * 45ms); }
 .rhythm .h { width: 21px; height: 14px; }
 .rhythm .v { width: 14px; height: 21px; }
+.rhythm .p { width: 36px; height: 10px; }
 .entry-77 .rhythm i { border-radius: 4px; color: var(--blue); }
 .entry:hover .rhythm i { background: currentColor; opacity: 1; }
 
@@ -445,6 +452,16 @@ img { display: block; }
   .strip.strip > * { grid-column: var(--c); margin-top: var(--dy, 0); }
 }
 
+/* panoramas: whole on desktop; on phones, taller and swiped sideways (never cropped) */
+.pano-scroll { width: 100%; }
+.swipe { display: none; color: var(--accent); }
+@media (max-width: 859px) {
+  .pano-scroll { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pano-scroll::-webkit-scrollbar { display: none; }
+  .pano-scroll .frame { width: calc(62vw * var(--w) / var(--h)); }
+  .swipe { display: inline; }
+}
+
 .bleed { padding-inline: 0; }
 .bleed .frame { --fit: 400vh; }
 
@@ -472,6 +489,16 @@ img { display: block; }
   letter-spacing: -.005em;
 }
 .ny-open .plate { margin-top: clamp(16px, 2vw, 30px); }
+/* chapter marks inside a story: a rule, a word, a place */
+.chapter {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ink);
+}
+.chapter span:first-child { color: var(--accent); }
 .ny-open .frame { --fit: 400vh; }
 
 /* ==========================================================================

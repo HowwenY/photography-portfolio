@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New York — No. 01 — Howwen</title>
-<meta name="description" content="No. 01, New York. A travel notebook by Howwen.">
+<meta name="description" content="No. 01, New York. Four days in November 2026, photographed by Howwen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
@@ -13,8 +13,9 @@
 <script src="../assets/site.js" defer></script>
 </head>
 <!--
-  Plates are numbered automatically in page order.
-  Each frame takes its photo's own ratio: style="--w:3;--h:2" (horizontal) or "--w:2;--h:3" (vertical).
+  Plates are numbered automatically in page order. Photos live in images/new-york/:
+  NN.jpg is the full export, NN-<width>.jpg a lighter copy for phones.
+  Each frame takes its photo's exact pixel size as its ratio, so nothing is ever cropped.
   Layout: --c = desktop columns (of 12), --dy = desktop top offset; --mc / --mdy = the same on phones (of 6).
 -->
 <body data-theme="ny" data-prefix="NY">
@@ -27,108 +28,110 @@
 
 <main class="story">
 
-  <!-- OPENER: the title runs the full measure, the first frame right under it -->
+  <!-- OPENER: the title runs the full measure, the Midtown panorama right under it -->
   <section class="ny-open wrap">
     <div class="ny-meta mono">
       <span>No. 01</span>
       <span>Travel</span>
       <span class="hide-sm">40°42′N 74°00′W</span>
-      <span>12 plates</span>
+      <span>Nov 24–27, 2026</span>
     </div>
     <h1 class="ny-title mask"><span class="fit rise">New York</span></h1>
     <figure class="plate rv" data-plate>
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+      <div class="pano-scroll"><div class="frame" style="--w:11010;--h:2560"><img src="../images/new-york/01.jpg" srcset="../images/new-york/01-3000.jpg 3000w, ../images/new-york/01.jpg 11010w" fetchpriority="high" sizes="100vw" decoding="async" width="11010" height="2560" alt="Panorama of the Midtown Manhattan skyline across the Hudson at dusk"></div></div>
+      <figcaption><span class="n"></span><span>Midtown from Weehawken — panorama</span><span class="swipe">Swipe →</span><span class="exif">104mm · f/2 · 1/200</span></figcaption>
     </figure>
   </section>
 
   <section class="sp wrap grid">
-    <p class="mono rv" style="--c:1/3; --mc:1/-1">Notes</p>
-    <p class="lede rv" style="--c:3/9; --mc:1/-1; --mdy:12px">A walking notebook from New York — corners, crossings, strangers in passing, and the long light that slides between the towers late in the day.</p>
-    <dl class="facts mono rv" style="--c:10/13; --mc:1/-1; --mdy:36px">
+    <p class="mono rv" style="--c:1/3">Notes</p>
+    <p class="lede rv" style="--c:3/9; --mdy:12px">Four days in New York, mostly spent looking at it from a little distance — across the Hudson at dusk, from the water, and from the top as the clouds came in.</p>
+    <dl class="facts mono rv" style="--c:10/13; --mdy:36px">
       <dt>Place</dt><dd>New York City</dd>
-      <dt>When</dt><dd>—</dd>
-      <dt>Camera</dt><dd>—</dd>
-      <dt>Lens</dt><dd>—</dd>
+      <dt>When</dt><dd>Nov 24–27, 2026</dd>
+      <dt>Camera</dt><dd>Sony <span style="text-transform:none">α</span>7R V</dd>
+      <dt>Lenses</dt><dd>FE 50–150mm F2 GM<br>Tamron 25–200mm F2.8–5.6</dd>
     </dl>
   </section>
 
-  <!-- A wide frame and a tall one, dropped half a step -->
+  <!-- DAY: small and quiet -->
   <section class="sp wrap grid">
-    <figure class="plate rv" data-plate style="--c:1/9">
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
-    </figure>
-    <figure class="plate rv" data-plate style="--c:9/13; --dy:16vw; --mc:2/7; --mdy:56px">
-      <div class="frame" style="--w:2;--h:3"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+    <p class="chapter mono rv"><span>Day</span><span>On the water — downtown</span></p>
+    <p class="lede rv" style="--c:2/6; --as:end; --mc:1/6; --mdy:28px"><span class="mono" style="display:block;margin-bottom:14px;color:var(--mute)">Aside</span>The ferry window did the framing; the gulls came along for free.</p>
+    <figure class="plate rv" data-plate style="--c:7/13; --dy:48px; --mc:2/7; --mdy:36px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/02.jpg" srcset="../images/new-york/02-1500.jpg 1500w, ../images/new-york/02.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Through a ferry window: gulls over the harbour and a distant skyline"></div>
+      <figcaption><span class="n"></span><span>Staten Island Ferry, morning</span><span class="exif">151mm · f/6.3 · 1/1250</span></figcaption>
     </figure>
   </section>
 
-  <!-- Edge to edge -->
+  <section class="sp wrap grid">
+    <figure class="plate c rv" data-plate style="--c:3/11">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/03.jpg" srcset="../images/new-york/03-1500.jpg 1500w, ../images/new-york/03.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="A white rose on a name at the 9/11 Memorial, in the rain"></div>
+      <figcaption><span class="n"></span><span>9/11 Memorial, a white rose in the rain</span><span class="exif">25mm · f/2.8 · 1/100</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- DUSK: a true double-page spread — two frames, seventeen seconds apart -->
+  <section class="sp wrap grid">
+    <p class="chapter mono rv"><span>Dusk</span><span>Weehawken, NJ — Nov 24</span></p>
+    <figure class="plate rv" data-plate style="--c:1/7; --dy:40px; --mdy:28px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/04.jpg" srcset="../images/new-york/04-1500.jpg 1500w, ../images/new-york/04.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Lower Manhattan and One World Trade Center under a pink sky"></div>
+      <figcaption><span class="n"></span><span>Lower Manhattan, 5:46 pm</span><span class="exif">120mm · f/2 · 1/200</span></figcaption>
+    </figure>
+    <figure class="plate rv" data-plate style="--c:7/13; --dy:40px; --mc:2/7; --mdy:40px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/05.jpg" srcset="../images/new-york/05-1500.jpg 1500w, ../images/new-york/05.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Hudson Yards towers lit gold at sunset"></div>
+      <figcaption><span class="n"></span><span>Hudson Yards, seventeen seconds later</span><span class="exif">70mm · f/2 · 1/160</span></figcaption>
+    </figure>
+  </section>
+
   <section class="sp bleed">
     <figure class="plate rv" data-plate>
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption class="wrap"><span class="n"></span><span>Untitled — Place</span></figcaption>
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/06.jpg" srcset="../images/new-york/06-1500.jpg 1500w, ../images/new-york/06.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Jersey City skyline under an orange sky, people watching from a railing"></div>
+      <figcaption class="wrap"><span class="n"></span><span>Jersey City at sundown, from the Weehawken cliffs</span><span class="exif">150mm · f/2 · 1/200</span></figcaption>
     </figure>
   </section>
 
   <section class="sp wrap grid">
-    <p class="pull rv" style="--c:3/12; --mc:1/-1">The city never holds still long enough to be finished.</p>
+    <p class="pull rv" style="--c:3/12">From across the river, the whole city fits in one frame.</p>
   </section>
 
-  <!-- Three tall frames, staggered like a contact strip. Swipes on phones. -->
-  <section class="sp wrap">
-    <div class="strip">
-      <figure class="plate rv" data-plate style="--c:1/5">
-        <div class="frame" style="--w:2;--h:3"></div>
-        <figcaption><span class="n"></span><span>Untitled</span></figcaption>
-      </figure>
-      <figure class="plate rv" data-plate style="--c:5/9; --dy:9vw">
-        <div class="frame" style="--w:2;--h:3"></div>
-        <figcaption><span class="n"></span><span>Untitled</span></figcaption>
-      </figure>
-      <figure class="plate rv" data-plate style="--c:9/13; --dy:3vw">
-        <div class="frame" style="--w:2;--h:3"></div>
-        <figcaption><span class="n"></span><span>Untitled</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- A small frame pushed right, with a note across the gap -->
+  <!-- NIGHT: two long exposures stepping down and across -->
   <section class="sp wrap grid">
-    <p class="lede rv" style="--c:2/6; --as:end; --mc:1/6"><span class="mono" style="display:block;margin-bottom:14px;color:var(--mute)">Aside</span>A sentence or two about this one, if it needs it.</p>
-    <figure class="plate rv" data-plate style="--c:7/12; --mc:2/7; --mdy:36px">
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+    <p class="chapter mono rv"><span>Night</span><span>Jersey City · Brooklyn — Nov 24–25</span></p>
+    <figure class="plate rv" data-plate style="--c:1/9; --dy:40px; --mdy:28px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/07.jpg" srcset="../images/new-york/07-1500.jpg 1500w, ../images/new-york/07.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Lower Manhattan lit up at night, reflected in the Hudson"></div>
+      <figcaption><span class="n"></span><span>Lower Manhattan from Jersey City</span><span class="exif">50mm · f/4 · 2s</span></figcaption>
+    </figure>
+    <figure class="plate rv" data-plate style="--c:5/13; --dy:6vw; --mdy:40px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/08.jpg" srcset="../images/new-york/08-1500.jpg 1500w, ../images/new-york/08.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="The Brooklyn Bridge and Lower Manhattan at night"></div>
+      <figcaption><span class="n"></span><span>Brooklyn Bridge, after dark</span><span class="exif">50mm · f/5 · 1.6s</span></figcaption>
     </figure>
   </section>
 
-  <!-- Two wide frames stepping down and across -->
+  <!-- ABOVE: one minute, two orientations; then the whole view -->
   <section class="sp wrap grid">
-    <figure class="plate rv" data-plate style="--c:1/8">
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+    <p class="chapter mono rv"><span>Above</span><span>Top of the Rock — Nov 27, 5:51 pm</span></p>
+    <figure class="plate rv" data-plate style="--c:1/9; --dy:40px; --mdy:28px">
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/09.jpg" srcset="../images/new-york/09-1500.jpg 1500w, ../images/new-york/09.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="The Empire State Building against a storm sky at sunset"></div>
+      <figcaption><span class="n"></span><span>Empire State, from Top of the Rock</span><span class="exif">66mm · f/2 · 1/80</span></figcaption>
     </figure>
-    <figure class="plate rv" data-plate style="--c:6/13; --dy:6vw; --mdy:40px">
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
-    </figure>
-  </section>
-
-  <!-- One tall frame, alone -->
-  <section class="sp wrap grid">
-    <figure class="plate c rv" data-plate style="--c:4/10; --mc:1/6">
-      <div class="frame" style="--w:2;--h:3; --fit:90svh"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+    <figure class="plate rv" data-plate style="--c:9/13; --dy:calc(40px + 14vw); --mc:2/7; --mdy:40px">
+      <div class="frame" style="--w:2560;--h:3840"><img src="../images/new-york/10.jpg" srcset="../images/new-york/10-1000.jpg 1000w, ../images/new-york/10.jpg 2560w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="2560" height="3840" alt="The Empire State Building, vertical, with One World Trade in the distance"></div>
+      <figcaption><span class="n"></span><span>The same minute, upright</span><span class="exif">86mm · f/2 · 1/100</span></figcaption>
     </figure>
   </section>
 
-  <!-- Last frame -->
+  <section class="sp bleed">
+    <figure class="plate rv" data-plate>
+      <div class="pano-scroll"><div class="frame" style="--w:8295;--h:2560"><img src="../images/new-york/11.jpg" srcset="../images/new-york/11-3000.jpg 3000w, ../images/new-york/11.jpg 8295w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="8295" height="2560" alt="Panorama of Midtown from Top of the Rock under heavy clouds"></div></div>
+      <figcaption class="wrap"><span class="n"></span><span>Midtown from the 70th floor — panorama</span><span class="swipe">Swipe →</span><span class="exif">50mm · f/2 · 1/100</span></figcaption>
+    </figure>
+  </section>
+
   <section class="sp wrap grid">
     <figure class="plate rv" data-plate style="--c:2/12">
-      <div class="frame" style="--w:3;--h:2"></div>
-      <figcaption><span class="n"></span><span>Untitled — Place</span></figcaption>
+      <div class="frame" style="--w:3840;--h:2560"><img src="../images/new-york/12.jpg" srcset="../images/new-york/12-1500.jpg 1500w, ../images/new-york/12.jpg 3840w" loading="lazy" sizes="auto, (min-width: 860px) 70vw, 100vw" decoding="async" width="3840" height="2560" alt="Central Park and the supertall towers of 57th Street at blue hour"></div>
+      <figcaption><span class="n"></span><span>Central Park after dark</span><span class="exif">25mm · f/2.8 · 1/30</span></figcaption>
     </figure>
   </section>
 

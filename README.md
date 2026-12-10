@@ -24,7 +24,8 @@ python3 -m http.server 4173
 
 ## 放照片
 
-把照片放进 `images/new-york/` 和 `images/77/`，按出场顺序命名（`01.jpg`、`02.jpg`…）。
+照片在 `images/new-york/` 和 `images/77/`，按出场顺序命名：`01.jpg` 是导出的原图（长边 3840），
+`01-1500.jpg` 这类带宽度的是给手机用的小图（全景是 3000 宽）。页面用 srcset 自动挑选尺寸。
 每个图位是这样的：
 
 ```html

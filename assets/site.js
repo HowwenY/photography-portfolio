@@ -120,7 +120,21 @@
   }
 
   /* ---------- lightbox: full frame, never cropped ---------- */
-  const imgs = $$(".frame img");
+  const imgs = $$("[data-plate] .frame img");
+  $$(".cover-stack img").forEach((im) => im.addEventListener("load", () => im.classList.add("loaded")));
+  $$(".cover-stack img").forEach((im) => im.complete && im.naturalWidth && im.classList.add("loaded"));
+  imgs.forEach((im) => {
+    const done = () => im.classList.add("loaded");
+    if (im.complete && im.naturalWidth) done();
+    else { im.addEventListener("load", done); im.addEventListener("error", done); }
+  });
+  // the lightbox always shows the largest file in the srcset
+  const largest = (im) => {
+    if (!im.srcset) return im.src;
+    const c = im.srcset.split(",").map((s) => s.trim().split(/\s+/));
+    c.sort((x, y) => parseInt(y[1]) - parseInt(x[1]));
+    return new URL(c[0][0], location.href).href;
+  };
   if (imgs.length) {
     const lb = document.createElement("div");
     lb.className = "lb";
@@ -134,7 +148,7 @@
     let k = 0;
     const show = (i) => {
       k = (i + imgs.length) % imgs.length;
-      big.src = imgs[k].currentSrc || imgs[k].src;
+      big.src = largest(imgs[k]);
       big.alt = imgs[k].alt;
       num.textContent = `${fmt(k + 1)} / ${fmt(imgs.length)}`;
     };
