@@ -7,13 +7,14 @@
 <meta name="description" content="No. 02, 77. Portraits of one person by Howwen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="../assets/site.js" defer></script>
 </head>
 <!--
-  Same system as New York, slower: more air between plates, roman numerals, longer fades.
+  Same system as New York, softer and slower: pale blue paper, cobalt ink, rounded plates,
+  a light-blue sun behind the opener, roman numerals, longer fades.
   Each frame takes its photo's own ratio: style="--w:2;--h:3" (vertical) or "--w:3;--h:2" (horizontal).
   Layout: --c = desktop columns (of 12), --dy = desktop top offset; --mc / --mdy = the same on phones (of 6).
 -->
@@ -27,20 +28,21 @@
 
 <main class="story slow">
 
-  <!-- OPENER: the first portrait stands between the two sevens -->
+  <!-- OPENER: the first portrait stands between the two sevens, in front of a light-blue sun -->
   <section class="o77 wrap">
+    <span class="sun" aria-hidden="true"></span>
     <h1 class="n77" aria-label="77"><span class="mask"><span class="rise">7</span></span><span class="mask"><span class="rise">7</span></span></h1>
     <figure class="plate rv" data-plate>
       <div class="frame" style="--w:2;--h:3"></div>
     </figure>
     <div class="o77-foot">
-      <span class="mono">No. 02 — Portraits — 12 plates</span>
+      <span class="mono pill">No. 02 — Portraits — 12 plates</span>
       <p class="dedic">for ——</p>
     </div>
   </section>
 
   <section class="sp wrap intro77">
-    <span class="mono rv">A portrait series</span>
+    <span class="mono pill rv">A portrait series</span>
     <p class="lede rv">Made for one person, without hurry — a room, the light in it, a face, and the time it takes to really see it.</p>
   </section>
 
@@ -81,6 +83,7 @@
   </section>
 
   <section class="sp wrap line77">
+    <span class="spark rv" aria-hidden="true">✦</span>
     <p class="rv">Stay like that — just for a second.</p>
   </section>
 
@@ -133,7 +136,7 @@
 </main>
 
 <section class="next">
-  <div class="next-top mono"><span>End of No. 02 <span class="accent">■</span></span><a href="../index.html#contents">Contents</a></div>
+  <div class="next-top mono"><span>End of No. 02 <span class="dot">●</span></span><a href="../index.html#contents">Contents</a></div>
   <a class="next-link" href="../new-york/index.html">
     <span class="mono">Next — No. 01, Travel</span>
     <span class="t-ny">New York</span>

@@ -7,7 +7,7 @@
 ```
 index.html          封面 + 目录 + About
 new-york/index.html No. 01 New York（旅行，节奏快、画幅宽）
-77/index.html       No. 02 77（人像，深色、慢节奏、罗马数字页码）
+77/index.html       No. 02 77（人像，浅蓝纸色配钴蓝、圆角图位、慢节奏、罗马数字页码）
 assets/site.css     整套设计系统（字体、纸张色、图位、网格）
 assets/site.js      标题自适应宽度、滚动渐显、页码、封面切换、灯箱
 images/new-york/    New York 的照片
