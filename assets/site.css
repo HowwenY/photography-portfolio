@@ -30,7 +30,20 @@
   align-self: start;
   align-items: flex-start;
 }
-.portraits { --height: 21%; }
+.portraits {
+  --height: 23%;
+  justify-content: center;
+}
+/* Cap justified rows so a short final row cannot stretch a lone portrait. */
+.portraits:not(.filtered) figure {
+  max-width: calc(var(--height) * 1.2 * var(--ratio));
+}
+@media (min-width: 981px) {
+  /* Six 2:3 portraits and five 1.3% gaps set the standard desktop row height. */
+  .portraits:not(.filtered) figure:nth-last-child(-n+3) {
+    max-width: calc((100% - 5 * 1.3%) / 4 * var(--ratio));
+  }
+}
 .city { --height: 19%; }
 .gallery figure {
   flex: calc(2 * var(--ratio)) 1 calc(var(--height) * var(--ratio));

@@ -94,7 +94,7 @@ figcaption small { margin-left: .5em; }
   pointer-events: none;
   opacity: 0;
   color: rgb(255 255 255 / 88%);
-  background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 46%) 24%, transparent 57%);
+  background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
   font: 400 clamp(11px, 2.5cqw, 16px)/1.5 "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -118,51 +118,23 @@ figcaption small { margin-left: .5em; }
   right: var(--inset);
   border-width: 0 var(--stroke) var(--stroke) 0;
 }
-.frame-no {
-  color: white;
-  font-size: 1.26em;
-  letter-spacing: .22em;
-  line-height: 1.15;
-}
-.frame-no::after {
-  content: "";
-  display: block;
-  width: 1.25em;
-  height: var(--stroke);
-  background: var(--gold);
-  margin: .34em 0 .52em;
-}
-.readout { display: flex; flex-wrap: wrap; column-gap: .55em; }
+/* Keep shutter and aperture together, with the camera below on narrow prints. */
+.readout { display: flex; flex-wrap: wrap; gap: 0 .55em; }
 .readout span { white-space: nowrap; }
-.readout span + span::before { content: "·"; margin-right: .55em; opacity: .75; }
+.readout span + span::before { content: "·"; margin-right: .55em; }
 @container (min-width: 380px) {
   .photo-note { --stroke: 2px; }
 }
-@container (max-width: 375px) {
-  .photo-note { letter-spacing: .02em; line-height: 1.42; }
-  .readout { column-gap: .65em; }
+@container (max-width: 225px) {
+  .photo-note { letter-spacing: .035em; }
+  .readout { flex-direction: column; }
   .readout span + span::before { content: none; }
 }
-@container (max-width: 345px) {
-  .city #opening .photo-note {
-    --inset: 5px;
-    line-height: 1.25;
-    background: linear-gradient(to top, #04070ad9, #04070a33);
-  }
-  .city #opening .frame-no { margin-left: 1.9em; font-size: 1.05em; }
-  .city #opening .frame-no::after { margin: .18em 0 .26em; }
+@container (max-width: 125px) {
+  .photo-note { --inset: 6px; letter-spacing: 0; padding-right: var(--inset); }
 }
-@container (max-width: 170px) {
-  .photo-note {
-    background: linear-gradient(to top, #060a0eda, #060a0e8c 42%, transparent 78%);
-    padding-right: var(--inset);
-  }
-  .readout { padding-right: .6em; }
-}
-@container (max-width: 105px) {
-  .photo-note { --inset: 5px; letter-spacing: 0; font-size: 10px; line-height: 1.28; }
-  .readout { padding-right: 0; column-gap: .4em; }
-  .frame-no::after { margin: .2em 0 .3em; }
+@container (max-width: 95px) {
+  .photo-note { --inset: 4px; font-size: 10px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-note { transition: opacity .22s ease; }
