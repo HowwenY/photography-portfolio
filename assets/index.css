@@ -77,7 +77,7 @@ figcaption small { margin-left: .5em; }
   .sidebar { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
 }
 
-/* The photograph itself sets the size of the overlay, including on panoramas. */
+/* Only the insets and corner marks scale with the size of a print. */
 .print, .gallery figure { position: relative; container-type: inline-size; }
 .photo-note {
   --inset: clamp(8px, 3.4cqw, 24px);
@@ -96,9 +96,9 @@ figcaption small { margin-left: .5em; }
   color: rgb(255 255 255 / 88%);
   background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
-  font: 400 clamp(11px, 2.5cqw, 16px)/1.5 "Helvetica Neue", Arial, sans-serif;
+  font: 400 12px/1.45 "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: .055em;
+  letter-spacing: .035em;
   text-shadow: 0 1px 4px #0009;
 }
 .photo-note::before, .photo-note::after {
@@ -118,23 +118,18 @@ figcaption small { margin-left: .5em; }
   right: var(--inset);
   border-width: 0 var(--stroke) var(--stroke) 0;
 }
-/* Keep shutter and aperture together, with the camera below on narrow prints. */
-.readout { display: flex; flex-wrap: wrap; gap: 0 .55em; }
-.readout span { white-space: nowrap; }
-.readout span + span::before { content: "·"; margin-right: .55em; }
+.readout span { display: block; white-space: nowrap; }
 @container (min-width: 380px) {
   .photo-note { --stroke: 2px; }
 }
-@container (max-width: 225px) {
-  .photo-note { letter-spacing: .035em; }
-  .readout { flex-direction: column; }
-  .readout span + span::before { content: none; }
-}
-@container (max-width: 125px) {
+@container (max-width: 130px) {
   .photo-note { --inset: 6px; letter-spacing: 0; padding-right: var(--inset); }
 }
-@container (max-width: 95px) {
-  .photo-note { --inset: 4px; font-size: 10px; }
+@container (max-width: 110px) {
+  .photo-note { --inset: 4px; --corner: 8px; padding-bottom: 12px; }
+}
+@container (max-width: 90px) {
+  .photo-note { letter-spacing: -.025em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-note { transition: opacity .22s ease; }
