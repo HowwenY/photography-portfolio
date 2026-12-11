@@ -7,15 +7,17 @@ const chapter = viewer.querySelector(".chapter");
 const count = viewer.querySelector(".count");
 let current = 0;
 
-document.addEventListener("click", event => {
-  if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
-});
-menu.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    menu.open = false;
-    menu.querySelector("summary").focus();
-  }
-});
+if (menu) {
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target) || event.target.closest("a")) menu.open = false;
+  });
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+}
 
 function show(index) {
   current = (index + photos.length) % photos.length;
@@ -24,9 +26,9 @@ function show(index) {
   large.alt = image.alt;
   large.src = figure.querySelector("a").href;
   count.textContent = `${current + 1} / ${photos.length}`;
-  const details = figure.querySelector("figcaption").cloneNode(true);
+  const details = figure.querySelector(".details").cloneNode(true);
   caption.replaceChildren(...details.children);
-  chapter.textContent = figure.dataset.chapter;
+  chapter.textContent = figure.dataset.chapter || "";
 }
 
 photos.forEach((figure, index) => {

@@ -21,6 +21,7 @@ summary:hover, details[open] summary { color: var(--ink); }
 /* Start each image at the same height, then distribute spare width
    in proportion to aspect ratio so every line stays level. */
 .gallery {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.2%;
@@ -37,6 +38,26 @@ summary:hover, details[open] summary { color: var(--ink); }
 }
 .gallery a { display: block; background: #eeece7; cursor: zoom-in; }
 .gallery img { display: block; width: 100%; height: auto; }
+.gallery figcaption {
+  margin: .35rem 0 .45rem;
+  font: .75rem/1.35 Georgia, serif;
+  color: var(--muted);
+}
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 .55rem;
+}
+.preview span:first-child { color: var(--ink); }
+.preview span { white-space: nowrap; }
+@container (max-width: 68rem) {
+  .preview { flex-direction: column; align-items: center; }
+}
+@container (max-width: 22rem) {
+  .gallery figure { --height: 38%; }
+}
 .gallery figure:target { outline: 1px solid var(--muted); outline-offset: 3px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .gallery img { transition: opacity .2s; }
