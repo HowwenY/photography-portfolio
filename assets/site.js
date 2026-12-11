@@ -85,40 +85,6 @@
     $$(".rv").forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- contents: rhythm ticks stagger ---------- */
-  $$(".rhythm").forEach((r) => [...r.children].forEach((c, i) => c.style.setProperty("--i", i)));
-
-  /* ---------- barcode (deterministic, decorative) ---------- */
-  $$(".barcode").forEach((el) => {
-    let s = 0x5eed1e, x = 0, bars = "";
-    for (let i = 0; i < 44; i++) {
-      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
-      const w = 1 + (s >>> 30);
-      if (i % 2 === 0) bars += `<rect x="${x}" width="${w}" height="40"/>`;
-      x += w;
-    }
-    el.innerHTML = `<svg viewBox="0 0 ${x} 40" preserveAspectRatio="none">${bars}</svg>`;
-  });
-
-  /* ---------- home: the cover re-prints itself for each story ---------- */
-  if (body.classList.contains("home")) {
-    const cap = document.querySelector("[data-cover-cap]");
-    const caps = {};
-    $$("[data-ed-frame]").forEach((f) => (caps[f.dataset.edFrame] = f.dataset.cap));
-    const set = (ed) => {
-      body.dataset.edition = ed;
-      if (cap) cap.textContent = caps[ed] || "";
-    };
-    $$("[data-ed]").forEach((l) => {
-      l.addEventListener("mouseenter", () => set(l.dataset.ed));
-      l.addEventListener("focus", () => set(l.dataset.ed));
-      l.addEventListener("mouseleave", () => set("issue"));
-      l.addEventListener("blur", () => set("issue"));
-    });
-    // coming back with the browser's back button shouldn't leave a story's cover on
-    addEventListener("pageshow", () => set("issue"));
-  }
-
   const chapterIndex = document.querySelector(".chapter-index");
   if (chapterIndex) {
     document.addEventListener("click", (event) => {
@@ -136,8 +102,6 @@
 
   /* ---------- lightbox: full frame, never cropped ---------- */
   const imgs = $$("[data-plate] .frame img");
-  $$(".cover-stack img").forEach((im) => im.addEventListener("load", () => im.classList.add("loaded")));
-  $$(".cover-stack img").forEach((im) => im.complete && im.naturalWidth && im.classList.add("loaded"));
   imgs.forEach((im) => {
     const done = () => im.classList.add("loaded");
     if (im.complete && im.naturalWidth) done();
