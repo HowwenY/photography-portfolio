@@ -78,20 +78,14 @@ figcaption small { margin-left: .5em; }
   .sidebar { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
 }
 
-/* Only the insets and corner marks scale with the size of a print. */
 .print, .gallery figure { position: relative; container-type: inline-size; }
 .photo-note {
-  --inset: clamp(8px, 3.4cqw, 24px);
-  --corner: clamp(12px, 6cqw, 42px);
-  --stroke: 1px;
-  --gold: #e6bc67;
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: var(--inset);
-  padding-right: calc(var(--inset) + var(--corner) + 5px);
+  padding: 0 0 8px 8px;
   pointer-events: none;
   opacity: 0;
   color: rgb(255 255 255 / 88%);
@@ -102,33 +96,7 @@ figcaption small { margin-left: .5em; }
   letter-spacing: .035em;
   text-shadow: 0 1px 4px #0009;
 }
-.photo-note::before, .photo-note::after {
-  content: "";
-  position: absolute;
-  width: var(--corner);
-  height: var(--corner);
-  border: solid var(--gold);
-}
-.photo-note::before {
-  top: var(--inset);
-  left: var(--inset);
-  border-width: var(--stroke) 0 0 var(--stroke);
-}
-.photo-note::after {
-  bottom: var(--inset);
-  right: var(--inset);
-  border-width: 0 var(--stroke) var(--stroke) 0;
-}
 .readout span { display: block; white-space: nowrap; }
-@container (min-width: 380px) {
-  .photo-note { --stroke: 2px; }
-}
-@container (max-width: 130px) {
-  .photo-note { --inset: 6px; letter-spacing: 0; padding-right: var(--inset); }
-}
-@container (max-width: 110px) {
-  .photo-note { --inset: 4px; --corner: 8px; padding-bottom: 12px; }
-}
 @container (max-width: 90px) {
   .photo-note { letter-spacing: -.025em; }
 }
