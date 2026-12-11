@@ -62,3 +62,43 @@ figcaption small { margin-left: .5em; }
   .collection a:nth-child(even) { width: min(70%, 38svh); justify-self: center; }
   figcaption { margin-top: .875rem; }
 }
+
+/* Keep the rule in the middle of the existing gutter. */
+:root { --rule: rgb(60 52 38 / 12%); }
+@media (min-width: 721px) {
+  .sidebar::after {
+    content: "";
+    position: fixed;
+    top: var(--margin);
+    bottom: var(--margin);
+    left: calc(var(--margin) + clamp(160px, 15vw, 250px) + var(--gap) / 2);
+    width: 1px;
+    background: var(--rule);
+    pointer-events: none;
+  }
+}
+@media (max-width: 720px) {
+  .sidebar { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
+}
+figcaption { container-type: inline-size; }
+.preview, .exposure {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .52em;
+  color: var(--muted);
+  font: .75rem/1.42 Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.preview { margin-top: .38rem; }
+.preview span:first-child { color: var(--ink); }
+.preview span, .exposure span { white-space: nowrap; }
+@container (max-width: 9rem) {
+  .preview, .exposure { font-size: .6875rem; gap: 0 .36em; }
+}
+@container (max-width: 7.75rem) {
+  .exposure span:last-child { flex-basis: 100%; }
+}
+@container (max-width: 6.625rem) {
+  .preview span { flex-basis: 100%; }
+}
