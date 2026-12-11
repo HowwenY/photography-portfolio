@@ -1,4 +1,5 @@
 :root {
+  font-size: 93.75%;
   --paper: #faf9f6;
   --ink: #26241f;
   --muted: #706d66;
@@ -27,7 +28,7 @@ small {
   font-variant-numeric: lining-nums tabular-nums;
 }
 .sidebar { display: flex; flex-direction: column; align-self: stretch; }
-h1 { margin: 0; font-weight: 400; font-size: clamp(1.5rem, 2.1vw, 2.3rem); line-height: 1.1; letter-spacing: -.035em; }
+h1 { margin: 0; font-weight: 400; font-size: clamp(1.5rem, 1.97vw, 2.3rem); line-height: 1.1; letter-spacing: -.035em; }
 .series { margin: clamp(42px, 8vh, 110px) 0; }
 nav a { color: var(--muted); display: flex; align-items: baseline; justify-content: space-between; padding: .45rem 0; }
 nav a:hover { color: var(--ink); }
@@ -53,7 +54,7 @@ figcaption small { margin-left: .5em; }
   .sidebar { flex-direction: row; align-items: center; justify-content: space-between; padding: 22px 0 36px; }
   .series { display: flex; margin: 0; gap: 1.25rem; font-size: .9375rem; }
   .series small { display: none; }
-  h1 { font-size: clamp(1.25rem, 5.8vw, 1.65rem); }
+  h1 { font-size: clamp(1.25rem, 5.44vw, 1.65rem); }
   .collection { width: 100%; grid-template-columns: 1fr; gap: 44px; }
   .collection a:nth-child(even) { width: min(70%, 38svh); justify-self: center; }
   figcaption { margin-top: .875rem; }
@@ -96,7 +97,7 @@ figcaption small { margin-left: .5em; }
   color: rgb(255 255 255 / 88%);
   background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
-  font: 400 12px/1.45 "Helvetica Neue", Arial, sans-serif;
+  font: 400 11px/1.45 "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: .035em;
   text-shadow: 0 1px 4px #0009;
