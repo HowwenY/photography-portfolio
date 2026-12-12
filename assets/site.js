@@ -10,10 +10,8 @@ const count = viewer.querySelector(".count");
 let current = 0;
 
 if (filters) {
-  const toggle = document.querySelector(".filter-toggle");
+  const seriesLink = document.querySelector('.series > [aria-current="page"]');
   const options = [...filters.querySelectorAll("a")];
-  const expanded = () => toggle.getAttribute("aria-expanded") === "true";
-  const close = () => toggle.setAttribute("aria-expanded", "false");
 
   function selectEvent() {
     const selected = options.find(link => link.hash === location.hash);
@@ -40,28 +38,17 @@ if (filters) {
     }
     gallery.setAttribute("aria-label", "77 · " + label + photos.length + " 张");
     if (viewer.open) viewer.close();
-    toggle.setAttribute("aria-expanded", "true");
     filters.scrollLeft = selected ? Math.max(0, selected.offsetLeft - filters.offsetLeft - 12) : 0;
     filters.scrollTop = selected ? Math.max(0, selected.offsetTop - filters.offsetTop - 50) : 0;
   }
 
   function changeEvent(hash) {
-    history.pushState(null, "", hash || location.pathname + location.search);
+    if (hash !== location.hash) history.pushState(null, "", hash || location.pathname + location.search);
     selectEvent();
     window.scrollTo(0, 0);
   }
 
-  toggle.addEventListener("click", () => {
-    if (gallery.classList.contains("filtered")) changeEvent("");
-    else toggle.setAttribute("aria-expanded", String(!expanded()));
-  });
-  toggle.parentElement.addEventListener("keydown", event => {
-    if (event.key === "Escape" && expanded()) {
-      close();
-      toggle.focus();
-    }
-  });
-  for (const link of options) {
+  for (const link of [seriesLink, ...options]) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

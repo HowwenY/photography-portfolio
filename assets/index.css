@@ -78,14 +78,7 @@ figcaption small { margin-left: .5em; }
   .sidebar { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
 }
 
-@font-face {
-  font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3-latin.woff2") format("woff2");
-  font-weight: 200 900;
-  font-style: normal;
-  font-display: swap;
-}
-.print, .gallery figure { position: relative; container-type: inline-size; }
+.print, .gallery figure { position: relative; }
 .photo-note {
   position: absolute;
   inset: 0;
@@ -98,15 +91,11 @@ figcaption small { margin-left: .5em; }
   color: rgb(255 255 255 / 88%);
   background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
-  font: 410 11px/1.48 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
-  font-variant-numeric: lining-nums proportional-nums;
-  letter-spacing: .045em;
+  font-size: 11px;
+  line-height: 1.48;
   text-shadow: 0 1px 3px rgb(0 0 0 / 48%);
 }
 .readout span { display: block; white-space: nowrap; }
-@container (max-width: 97px) {
-  .photo-note { letter-spacing: normal; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .photo-note { transition: opacity .22s ease; }
 }

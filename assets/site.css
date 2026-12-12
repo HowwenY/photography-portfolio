@@ -8,26 +8,6 @@
 }
 .series { margin-bottom: 1.6rem; }
 .series > [aria-current] { color: var(--ink); font-style: italic; }
-.series .filter-toggle {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 0;
-  padding: .45rem 0;
-}
-.filter-toggle span::after {
-  content: "";
-  display: inline-block;
-  width: .34rem;
-  height: .34rem;
-  margin: 0 0 .18em .65em;
-  border: solid currentColor;
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-}
-.filter-toggle[aria-expanded="true"] span::after { transform: rotate(225deg); margin-bottom: 0; }
-.filter-toggle[aria-expanded="false"] + #events { display: none; }
 #events {
   font: .8125rem/1.5 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   padding: .15rem 0 .5rem .9rem;
@@ -105,7 +85,6 @@
   .sidebar h1 { grid-column: 1; justify-self: start; }
   .series { grid-row: 2; grid-column: 1 / -1; margin: 0; }
   .series { flex-wrap: wrap; row-gap: 0; align-items: baseline; }
-  .series .filter-toggle { width: auto; min-width: 0; }
   #events {
     display: flex;
     order: 1;
