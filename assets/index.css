@@ -79,9 +79,9 @@ figcaption small { margin-left: .5em; }
 }
 
 @font-face {
-  font-family: "Montserrat";
-  src: url("fonts/montserrat-latin.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Source Sans 3";
+  src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
@@ -98,19 +98,14 @@ figcaption small { margin-left: .5em; }
   color: rgb(255 255 255 / 88%);
   background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
-  font: 360 11px/1.65 "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  font: 410 11px/1.48 "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: lining-nums proportional-nums;
-  letter-spacing: .105em;
+  letter-spacing: .045em;
   text-shadow: 0 1px 3px rgb(0 0 0 / 48%);
 }
 .readout span { display: block; white-space: nowrap; }
-.readout span:first-child { word-spacing: .1em; }
-@container (max-width: 112px) {
-  .photo-note { letter-spacing: .05em; }
-  .readout span:first-child { word-spacing: normal; }
-}
 @container (max-width: 97px) {
-  .photo-note { letter-spacing: -.015em; }
+  .photo-note { letter-spacing: normal; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-note { transition: opacity .22s ease; }
