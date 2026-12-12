@@ -26,19 +26,21 @@
 .gallery {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.3%;
-  row-gap: clamp(10px, 1.2vw, 24px);
+  --gutter: 1.7%;
+  column-gap: var(--gutter);
+  row-gap: clamp(16px, 1.7vw, 32px);
   align-self: start;
   align-items: flex-start;
 }
 .portraits {
-  /* Fit four 2:3 portraits and one 3:2 landscape with four 1.3% gaps. */
-  --height: 22.7%;
+  /* Five 2:3 portraits or three portraits and a 3:2 landscape. */
+  --height: 26.5%;
+  --growth: 1.2;
   justify-content: center;
 }
 /* Apply the same height cap to every frame, including incomplete rows. */
 .portraits:not(.filtered) figure {
-  max-width: calc(var(--height) * 1.2 * var(--ratio));
+  max-width: calc(var(--height) * var(--growth) * var(--ratio));
 }
 .city { --height: 19%; }
 .aviation { --height: 18.4%; }
@@ -60,12 +62,11 @@
 /* Center small selections without stretching single portraits beyond the viewport. */
 .gallery.filtered {
   --limit: max(19rem, calc(92svh - 2 * var(--margin)));
-  --usable: calc(101.25% - 1.3% * var(--columns));
+  --usable: calc(99.95% - var(--gutter) * (var(--columns) - 1));
   width: min(100%, calc(var(--limit) * var(--row-width)));
   justify-self: center;
   justify-content: center;
   align-self: center;
-  row-gap: 1rem;
 }
 .gallery.two-rows { --limit: max(14rem, calc(49svh - var(--margin) - .5rem)); }
 .filtered figure {
@@ -73,7 +74,7 @@
   flex: 0 1 calc(max(138px, var(--usable) / var(--row-width)) * var(--ratio));
 }
 @media (max-width: 980px) {
-  .portraits { --height: 25%; }
+  .portraits { --height: 31%; }
 }
 @media (max-width: 720px) {
   .sidebar {
@@ -101,13 +102,16 @@
   }
   #events a { flex-shrink: 0; padding: .65rem 0; }
   .gallery.portraits figure { scroll-margin-top: 11.5rem; }
-  .gallery { row-gap: .55rem; }
+  .gallery { --gutter: 2%; row-gap: .8rem; }
   .gallery figure { scroll-margin-top: 6.5rem; }
-  .portraits { --height: 38%; }
+  .portraits { --height: 56%; --growth: 1.35; }
   .city { --height: 30%; }
   .gallery.filtered { --limit: max(17rem, calc(100svh - 12rem)); }
-  .filtered figure { flex-basis: calc(101.25% / min(2, var(--columns)) - 1.3%); }
-  .filtered.two-rows figure { flex: calc(2 * var(--ratio)) 1 calc(43% * var(--ratio)); }
+  .filtered figure {
+    flex: calc(2 * var(--ratio)) 1 calc(var(--height) * var(--ratio));
+    max-width: calc(var(--height) * var(--growth) * var(--ratio));
+  }
+  .filtered.single figure { max-width: 100%; }
 }
 
 /* Full photograph and shooting information */
@@ -125,8 +129,26 @@ dialog {
   background: var(--paper);
   color: var(--ink);
 }
-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: .75rem; }
-.large { width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+dialog[open] { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); gap: .75rem; }
+.stage {
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.large { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.stage.zoomed .large { cursor: grab; }
+.stage.zoomed:active .large { cursor: grabbing; }
+[data-zoom] { margin-left: auto; min-width: 44px; font: 1.25rem/1 Arial, sans-serif; }
+[data-zoom]:hover { text-decoration: none; }
+dialog.quiet { cursor: none; }
+.quiet .large { cursor: none; }
+.quiet .toolbar, .quiet .info { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .toolbar, .info { transition: opacity .2s ease; }
+}
 .toolbar, .info, .controls {
   display: flex;
   align-items: center;

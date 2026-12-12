@@ -7,8 +7,8 @@
 <meta name="description" content="漫展人像 · Howwen Yang">
 <script src="../assets/theme.js?v=1"></script>
 <link rel="stylesheet" href="../assets/index.css?v=series3">
-<link rel="stylesheet" href="../assets/site.css?v=portrait2">
-<script src="../assets/site.js?v=people1" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=view3">
+<script src="../assets/site.js?v=view3" defer></script>
 </head>
 <body>
   <header class="sidebar">
@@ -1260,9 +1260,10 @@
   <dialog lang="zh-CN" aria-label="照片预览">
     <div class="toolbar">
       <span class="count" aria-live="polite"></span>
+      <button type="button" data-zoom aria-label="Zoom in" title="Zoom in (+)">＋</button>
       <button type="button" data-close autofocus>Close ×</button>
     </div>
-    <img class="large" alt="">
+    <div class="stage"><img class="large" alt="" draggable="false"></div>
     <div class="info">
       <div>
         <span class="caption"></span>
