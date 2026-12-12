@@ -1,4 +1,4 @@
-const filters = document.querySelector(".filters");
+const filters = document.querySelector("#events");
 const gallery = document.querySelector(".gallery");
 const allPhotos = [...gallery.querySelectorAll("figure")];
 let photos = allPhotos;
@@ -10,7 +10,7 @@ const count = viewer.querySelector(".count");
 let current = 0;
 
 if (filters) {
-  const toggle = filters.querySelector("button");
+  const toggle = document.querySelector(".filter-toggle");
   const options = [...filters.querySelectorAll("a")];
   const expanded = () => toggle.getAttribute("aria-expanded") === "true";
   const close = () => toggle.setAttribute("aria-expanded", "false");
@@ -23,7 +23,7 @@ if (filters) {
       if (link === selected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
-    toggle.textContent = selected.firstElementChild.textContent;
+    const label = selected.firstElementChild.textContent;
     photos = allPhotos.filter(photo => {
       photo.hidden = active && photo.dataset.event !== key;
       return !photo.hidden;
@@ -38,24 +38,19 @@ if (filters) {
       gallery.style.setProperty("--row-width", width);
       gallery.style.setProperty("--columns", columns);
     }
-    gallery.setAttribute("aria-label", "77 · " + toggle.textContent + " · " + photos.length + " 张");
+    gallery.setAttribute("aria-label", "77 · " + label + " · " + photos.length + " 张");
     if (viewer.open) viewer.close();
-    if (expanded()) toggle.focus({ preventScroll: true });
-    close();
+    toggle.setAttribute("aria-expanded", "true");
+    filters.scrollLeft = Math.max(0, selected.offsetLeft - filters.offsetLeft - 12);
+    filters.scrollTop = Math.max(0, selected.offsetTop - filters.offsetTop - 50);
   }
 
   toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(!expanded())));
-  filters.addEventListener("keydown", event => {
+  toggle.parentElement.addEventListener("keydown", event => {
     if (event.key === "Escape" && expanded()) {
       close();
       toggle.focus();
     }
-  });
-  document.addEventListener("click", event => {
-    if (!filters.contains(event.target)) close();
-  });
-  filters.addEventListener("focusout", event => {
-    if (event.relatedTarget && !filters.contains(event.relatedTarget)) close();
   });
   for (const link of options) {
     link.addEventListener("click", event => {
