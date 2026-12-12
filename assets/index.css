@@ -96,7 +96,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .28em; }
   .collection > a:not(.portrait) { grid-column: span 2; }
   .collection > a.solo:last-child {
     grid-column: 1 / -1;
-    width: var(--portrait-width);
+    width: calc((100% - var(--gap)) * 9 / 13);
     justify-self: center;
   }
 }
