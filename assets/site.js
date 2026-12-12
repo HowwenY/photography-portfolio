@@ -11,6 +11,7 @@ let current = 0;
 
 if (filters) {
   const seriesLink = document.querySelector('.series > [aria-current="page"]');
+  const seriesName = gallery.getAttribute("aria-label");
   const options = [...filters.querySelectorAll("a")];
 
   function selectEvent() {
@@ -26,9 +27,11 @@ if (filters) {
       photo.hidden = active && photo.dataset.event !== key;
       return !photo.hidden;
     });
-    gallery.classList.toggle("filtered", active);
-    gallery.classList.toggle("two-rows", active && photos.length > 4);
-    if (active) {
+    // Only compact selections fit in one or two rows. Larger sets keep the full gallery grid.
+    const compact = active && photos.length <= 10;
+    gallery.classList.toggle("filtered", compact);
+    gallery.classList.toggle("two-rows", compact && photos.length > 4);
+    if (compact) {
       const columns = photos.length > 4 ? Math.ceil(photos.length / 2) : photos.length;
       // Sum the natural widths at unit height so mixed orientations line up.
       const rowWidth = row => row.reduce((w, photo) => w + Number(photo.style.getPropertyValue("--ratio")), 0);
@@ -36,7 +39,7 @@ if (filters) {
       gallery.style.setProperty("--row-width", width);
       gallery.style.setProperty("--columns", columns);
     }
-    gallery.setAttribute("aria-label", "77 · " + label + photos.length + " 张");
+    gallery.setAttribute("aria-label", seriesName + " · " + label + photos.length + " 张");
     if (viewer.open) viewer.close();
     filters.scrollLeft = selected ? Math.max(0, selected.offsetLeft - filters.offsetLeft - 12) : 0;
     filters.scrollTop = selected ? Math.max(0, selected.offsetTop - filters.offsetTop - 50) : 0;

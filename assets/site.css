@@ -6,9 +6,10 @@
   font: .8125rem/1.5 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   padding: .15rem 0 .5rem .9rem;
   display: grid;
-  max-height: max(8rem, calc(100dvh - 2 * var(--margin) - 24rem));
+  max-height: max(8rem, calc(100dvh - 2 * var(--margin) - 27rem));
   overflow-y: auto;
   scrollbar-width: thin;
+  overscroll-behavior: contain;
 }
 #events a { padding: .39rem 0; gap: .25em; text-decoration: none; }
 #events a[aria-current], #events a:hover { color: var(--ink); }
@@ -73,7 +74,8 @@
 }
 .gallery.two-rows { --limit: max(14rem, calc(49svh - var(--margin) - .5rem)); }
 .filtered figure {
-  flex: 0 1 calc(var(--usable) * var(--ratio) / var(--row-width));
+  /* Wrap mixed rows before a portrait becomes too narrow for its camera readout. */
+  flex: 0 1 calc(max(138px, var(--usable) / var(--row-width)) * var(--ratio));
 }
 @media (max-width: 980px) {
   .portraits { --height: 25%; }
@@ -103,7 +105,7 @@
     padding: 0;
   }
   #events a { flex-shrink: 0; padding: .65rem 0; }
-  .gallery.portraits figure { scroll-margin-top: 10rem; }
+  .gallery.portraits figure { scroll-margin-top: 11.5rem; }
   .gallery { row-gap: .55rem; }
   .gallery figure { scroll-margin-top: 6.5rem; }
   .portraits { --height: 38%; }
