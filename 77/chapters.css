@@ -1,0 +1,62 @@
+#layout {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: .6rem;
+  color: var(--secondary);
+  font: .85rem Georgia, "Songti SC", serif;
+  letter-spacing: .06em;
+}
+#layout span { opacity: .55; }
+#layout button { letter-spacing: inherit; }
+#layout button[aria-pressed="true"], #layout button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+/* Flatten chapter boundaries for the continuous and filtered grids. */
+.spread { display: contents; }
+.spread h2 { display: none; }
+.chapters {
+  display: block;
+  width: min(100%, max(620px, 88svh), 1080px);
+  justify-self: center;
+}
+.chapters .spread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 26px) var(--gutter);
+}
+.chapters .spread + .spread { margin-top: clamp(52px, 8.5vh, 100px); }
+.chapters h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex: 0 0 100%;
+  margin: 0;
+  font: 400 1.08rem/1.5 Georgia, "Songti SC", serif;
+}
+.spread .event-name { font-size: .95em; color: var(--muted); }
+.spread time { letter-spacing: .035em; }
+
+@media (min-width: 721px) {
+  .sidebar .series { margin-top: clamp(18px, calc(8vh - 44px), 66px); }
+  .sidebar #events { max-height: max(8rem, calc(100dvh - 2 * var(--margin) - 28rem)); }
+  .chapters .spread { --height: 26.5%; --growth: 1.34; }
+  /* Balance seven portraits over two rows. Small groups can fill a single row. */
+  .chapters .spread:has(figure:nth-of-type(7):last-of-type) { --height: 32%; }
+  .chapters .spread:not(:has(figure:nth-of-type(5))) figure {
+    max-width: calc(68svh * var(--ratio));
+  }
+}
+@media (max-width: 720px) {
+  #layout { grid-area: 1 / 2; justify-self: end; gap: .25rem; }
+  #layout button { min-height: 32px; min-width: 36px; }
+  .chapters h2 { font-size: .95rem; }
+  .spread h2 small { font-size: .78rem; }
+  .chapters .spread + .spread { margin-top: 44px; }
+  .chapters .spread figure:only-of-type { max-width: 100%; }
+}

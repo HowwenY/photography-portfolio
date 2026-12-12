@@ -14,10 +14,27 @@ if (filters) {
   const seriesName = gallery.getAttribute("aria-label");
   const options = [...filters.querySelectorAll("a")];
 
+  const layout = document.querySelector("#layout");
+  if (layout) {
+    const buttons = layout.querySelectorAll("[data-layout]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+        changeEvent("");
+      });
+    }
+    layout.hidden = false;
+  }
+
   function selectEvent() {
     const selected = options.find(link => link.hash === location.hash);
     const key = selected?.hash.slice(1);
     const active = Boolean(selected);
+    // An event selection uses the existing filtered grid in either layout.
+    if (layout) {
+      const chapters = layout.querySelector('[data-layout="chapters"][aria-pressed="true"]');
+      gallery.classList.toggle("chapters", !active && Boolean(chapters));
+    }
     for (const link of options) {
       if (link === selected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
