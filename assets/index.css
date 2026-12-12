@@ -34,15 +34,19 @@ nav a { color: var(--muted); display: flex; align-items: baseline; justify-conte
 nav a:hover { color: var(--ink); }
 nav a:hover { text-decoration: underline; text-underline-offset: .28em; }
 
-/* The landscape and portrait share a baseline and keep their original proportions. */
+/* A 2:3 portrait and a 3:2 landscape share a height in either order. */
 .collection {
   display: grid;
-  grid-template-columns: minmax(0, 9fr) minmax(0, 4fr);
-  align-items: center;
+  --portrait-width: calc((100% - var(--gap)) * 4 / 13);
+  grid-template-columns: var(--portrait-width) minmax(0, 1fr) var(--portrait-width);
+  align-items: start;
   gap: clamp(28px, 4vh, 60px) var(--gap);
   align-self: center;
   justify-self: center;
   width: min(100%, max(650px, calc((100svh - 2 * var(--margin) - 9rem) * 1.08333 + var(--gap))));
+}
+@media (min-width: 721px) {
+  .collection > a:not(.portrait) { grid-column: span 2; }
 }
 figure { margin: 0; }
 .print { background: #efede8; box-shadow: 0 8px 22px -10px #34240a35; }
@@ -56,7 +60,7 @@ figcaption small { margin-left: .5em; }
   .series small { display: none; }
   h1 { font-size: clamp(1.25rem, 5.44vw, 1.65rem); }
   .collection { width: 100%; grid-template-columns: 1fr; gap: 44px; }
-  .collection a:nth-child(even) { width: min(70%, 38svh); justify-self: center; }
+  .collection > .portrait { width: min(70%, 38svh); justify-self: center; }
   figcaption { margin-top: .875rem; }
 }
 
