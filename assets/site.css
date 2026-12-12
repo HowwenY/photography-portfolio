@@ -29,7 +29,7 @@
 .filter-toggle[aria-expanded="true"] span::after { transform: rotate(225deg); margin-bottom: 0; }
 .filter-toggle[aria-expanded="false"] + #events { display: none; }
 #events {
-  font: .875rem/1.5 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  font: .8125rem/1.5 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   padding: .15rem 0 .5rem .9rem;
   display: grid;
   max-height: max(8rem, calc(92dvh - 2 * var(--margin) - 15rem));

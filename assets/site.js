@@ -16,14 +16,14 @@ if (filters) {
   const close = () => toggle.setAttribute("aria-expanded", "false");
 
   function selectEvent() {
-    const selected = options.find(link => link.hash === location.hash) || options[0];
-    const key = selected.hash.slice(1);
-    const active = key !== "all";
+    const selected = options.find(link => link.hash === location.hash);
+    const key = selected?.hash.slice(1);
+    const active = Boolean(selected);
     for (const link of options) {
       if (link === selected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
-    const label = selected.firstElementChild.textContent;
+    const label = selected ? selected.firstElementChild.textContent + " · " : "";
     photos = allPhotos.filter(photo => {
       photo.hidden = active && photo.dataset.event !== key;
       return !photo.hidden;
@@ -38,14 +38,23 @@ if (filters) {
       gallery.style.setProperty("--row-width", width);
       gallery.style.setProperty("--columns", columns);
     }
-    gallery.setAttribute("aria-label", "77 · " + label + " · " + photos.length + " 张");
+    gallery.setAttribute("aria-label", "77 · " + label + photos.length + " 张");
     if (viewer.open) viewer.close();
     toggle.setAttribute("aria-expanded", "true");
-    filters.scrollLeft = Math.max(0, selected.offsetLeft - filters.offsetLeft - 12);
-    filters.scrollTop = Math.max(0, selected.offsetTop - filters.offsetTop - 50);
+    filters.scrollLeft = selected ? Math.max(0, selected.offsetLeft - filters.offsetLeft - 12) : 0;
+    filters.scrollTop = selected ? Math.max(0, selected.offsetTop - filters.offsetTop - 50) : 0;
   }
 
-  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(!expanded())));
+  function changeEvent(hash) {
+    history.pushState(null, "", hash || location.pathname + location.search);
+    selectEvent();
+    window.scrollTo(0, 0);
+  }
+
+  toggle.addEventListener("click", () => {
+    if (gallery.classList.contains("filtered")) changeEvent("");
+    else toggle.setAttribute("aria-expanded", String(!expanded()));
+  });
   toggle.parentElement.addEventListener("keydown", event => {
     if (event.key === "Escape" && expanded()) {
       close();
@@ -56,10 +65,7 @@ if (filters) {
     link.addEventListener("click", event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const url = link.hash === "#all" ? location.pathname + location.search : link.hash;
-      if (link.hash !== location.hash && (location.hash || link.hash !== "#all")) history.pushState(null, "", url);
-      selectEvent();
-      window.scrollTo(0, 0);
+      changeEvent(link.hash === location.hash ? "" : link.hash);
     });
   }
   window.addEventListener("popstate", selectEvent);
