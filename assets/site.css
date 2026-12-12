@@ -71,6 +71,8 @@
   min-width: 0;
   scroll-margin-top: var(--margin);
 }
+/* Keep 2:3 frames wide enough for two lines of metadata without shrinking the type. */
+.city figure { flex-basis: calc(max(123px, var(--height)) * var(--ratio)); }
 .gallery a { display: block; background: #eeece7; cursor: zoom-in; }
 .gallery img { display: block; width: 100%; height: auto; }
 .gallery figcaption { margin: 0; }

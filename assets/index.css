@@ -78,6 +78,13 @@ figcaption small { margin-left: .5em; }
   .sidebar { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 20px; }
 }
 
+@font-face {
+  font-family: "Montserrat";
+  src: url("fonts/montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 .print, .gallery figure { position: relative; container-type: inline-size; }
 .photo-note {
   position: absolute;
@@ -91,14 +98,19 @@ figcaption small { margin-left: .5em; }
   color: rgb(255 255 255 / 88%);
   background: linear-gradient(to top, rgb(5 10 14 / 80%), rgb(5 10 14 / 42%) 20%, transparent 48%);
   text-align: left;
-  font: 400 11px/1.45 "Helvetica Neue", Arial, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .035em;
-  text-shadow: 0 1px 4px #0009;
+  font: 360 11px/1.65 "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: lining-nums proportional-nums;
+  letter-spacing: .105em;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 48%);
 }
 .readout span { display: block; white-space: nowrap; }
-@container (max-width: 90px) {
-  .photo-note { letter-spacing: -.025em; }
+.readout span:first-child { word-spacing: .1em; }
+@container (max-width: 112px) {
+  .photo-note { letter-spacing: .05em; }
+  .readout span:first-child { word-spacing: normal; }
+}
+@container (max-width: 97px) {
+  .photo-note { letter-spacing: -.015em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .photo-note { transition: opacity .22s ease; }
