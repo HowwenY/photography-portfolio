@@ -12,7 +12,7 @@
   font: .8125rem/1.5 Georgia, "Songti SC", "Noto Serif CJK SC", serif;
   padding: .15rem 0 .5rem .9rem;
   display: grid;
-  max-height: max(8rem, calc(92dvh - 2 * var(--margin) - 15rem));
+  max-height: max(8rem, calc(92dvh - 2 * var(--margin) - 20rem));
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -53,6 +53,10 @@
 }
 /* Keep 2:3 frames wide enough for two lines of metadata without shrinking the type. */
 .city figure { flex-basis: calc(max(123px, var(--height)) * var(--ratio)); }
+/* Limit enlargement when the final row has only one or two frames. */
+.gallery:is(.new-zealand, .chongqing-chengdu) figure {
+  max-width: calc(max(123px, var(--height)) * 1.5 * var(--ratio));
+}
 .gallery a { display: block; background: #eeece7; cursor: zoom-in; }
 .gallery img { display: block; width: 100%; height: auto; }
 .gallery figcaption { margin: 0; }
@@ -88,6 +92,7 @@
   #events {
     display: flex;
     order: 1;
+    grid-column: 1 / -1;
     flex: 0 0 100%;
     min-width: 0;
     gap: 1.25rem;
